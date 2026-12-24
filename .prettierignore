@@ -1,0 +1,9 @@
+.next/
+drizzle/
+package-lock.json
+next-env.d.ts
+playwright-report/
+test-results/
+# The original specification is kept exactly as the owner wrote it.
+SPEC.md
+.postgres/

@@ -1,0 +1,101 @@
+/*
+ * Design tokens and base styles. SPEC.md sections 12 and 18.5 are the source.
+ *
+ * The look is quiet on purpose: near-black on off-white, medium weights and
+ * hairlines. Colour appears only when it means something, as in a status.
+ *
+ * Every colour, text size and radius the app may use is listed here. The
+ * "initial" lines remove Tailwind's own values, so a class such as
+ * bg-blue-500 does nothing and off-palette colours cannot creep in.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Colour. tests/unit/design.test.ts checks the contrast of each pairing we use. */
+  --color-*: initial;
+  --color-ink: #1b1c1e; /* main text */
+  --color-ink-soft: #5f6066; /* secondary text */
+  --color-canvas: #f6f6f4; /* page background */
+  --color-surface: #ffffff; /* cards and fields */
+  --color-line: #e5e5e1; /* hairlines and unavailable buttons */
+  --color-line-strong: #83848a; /* field borders and empty seats */
+  --color-primary: #1b1c1e; /* main buttons and filled seats: a brand colour could go here */
+  --color-primary-press: #3b3c40; /* the same, while pressed or hovered */
+  --color-success: #1a7a50; /* confirmed */
+  --color-warning: #96590a; /* waiting, late */
+  --color-danger: #b3362a; /* backed out, cancel, errors */
+
+  /* Type. Sizes are in rem so they grow with the phone's own text setting. */
+  --font-*: initial;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --text-*: initial;
+  --text-small: 0.9375rem; /* 15px */
+  --text-small--line-height: 1.45;
+  --text-body: 1.0625rem; /* 17px */
+  --text-body--line-height: 1.5;
+  --text-title: 1.1875rem; /* 19px: card and section headings */
+  --text-title--line-height: 1.35;
+  --text-heading: 1.75rem; /* 28px: one per page */
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.015em;
+
+  /* Weight. Two are enough. Leaving bold out keeps it from creeping back in. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  /* Shape. Buttons are fully rounded. Shadows are only for things that float. */
+  --radius-*: initial;
+  --radius-control: 0.75rem; /* 12px: fields */
+  --radius-card: 1.25rem; /* 20px */
+  --shadow-*: initial;
+  --shadow-float: 0 8px 28px rgb(27 28 30 / 0.12);
+
+  --default-transition-duration: 160ms;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    /* Long addresses wrap instead of pushing the page sideways. */
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--font-weight-medium);
+    text-wrap: balance;
+  }
+
+  button,
+  label,
+  a {
+    /* Removes the double-tap delay on phones. */
+    touch-action: manipulation;
+  }
+
+  /* One clear focus ring everywhere. Ink stands out against every surface. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

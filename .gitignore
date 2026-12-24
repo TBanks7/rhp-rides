@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets: only the blank example may be committed.
+.env
+.env.*
+!.env.example
+
+# The local database
+.postgres/
+.postgres-password
+
+# Test output
+test-results/
+playwright-report/
+.screenshots/
+
+.vercel/
+*.log
+.DS_Store

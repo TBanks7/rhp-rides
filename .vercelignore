@@ -1,0 +1,11 @@
+# Never leaves this computer: settings, keys and the local database.
+.env*
+.postgres
+.postgres-password
+
+# Not needed online.
+.claude
+.screenshots
+test-results
+playwright-report
+*.log
